@@ -1,0 +1,43 @@
+<?php
+// 1. Deklarasi variabel
+$namaProduk   = "Kopi Susu Gula Aren"; // string
+$hargaSatuan  = 18000;                 // int
+$jumlahBeli   = 3;                     // int
+$diskonPersen = 0.1;                   // float (10%)
+$tersedia     = true;                  // bool
+$varianRasa   = ["Original", "Hazelnut", "Caramel", "Matcha"]; // array (min. 3 rasa)
+
+// 2. Perhitungan transaksi
+$subtotal   = $hargaSatuan * $jumlahBeli;
+$potongan   = $subtotal * $diskonPersen;
+$totalBayar = $subtotal - $potongan;
+
+// 3. Ringkasan transaksi dengan echo & number_format()
+$statusStok = $tersedia ? "Tersedia" : "Habis";
+$daftarRasa = implode(", ", $varianRasa);
+$persenTeks = $diskonPersen * 100;
+
+echo "=== RINGKASAN TRANSAKSI ===\n";
+echo "Produk       : $namaProduk\n";
+echo "Status Stok  : $statusStok\n";
+echo "Varian Rasa  : $daftarRasa\n";
+echo "Harga Satuan : Rp " . number_format($hargaSatuan, 0, ',', '.') . "\n";
+echo "Jumlah Beli  : $jumlahBeli\n";
+echo "Subtotal     : Rp " . number_format($subtotal, 0, ',', '.') . "\n";
+echo "Diskon ($persenTeks%) : Rp " . number_format($potongan, 0, ',', '.') . "\n";
+echo "Total Bayar  : Rp " . number_format($totalBayar, 0, ',', '.') . "\n\n";
+
+// Bukti inspeksi tipe data dengan var_dump()
+echo "=== INSPEKSI TIPE DATA ===\n";
+var_dump(
+    $namaProduk,
+    $hargaSatuan,
+    $jumlahBeli,
+    $diskonPersen,
+    $tersedia,
+    $varianRasa,
+    $subtotal,
+    $potongan,
+    $totalBayar
+);
+?>
